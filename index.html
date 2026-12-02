@@ -6710,7 +6710,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
     <div class="vet-priority-icon">🩺</div>
     <div>
       <strong>En cas de doute, contacte un vétérinaire.</strong>
-      <p>Appelle ton vétérinaire dès que tu vois un comportement inhabituel chez ta poule. Son avis doit toujours primer sur les conseils de l’application.</p>
+      <p><b>Appelle ton vétérinaire dès que tu vois un comportement inhabituel chez ta poule. Son avis doit toujours primer sur les conseils de l’application.</b></p>
     </div>
   </div>
 
@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=544;
+  var APP_V=545;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -14646,6 +14646,12 @@ try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persiste
 }
 </style>
 <style id="v533-bar-values-css">.v81-bars:has(.v81-bar:nth-child(9)) .v81-bv{font-size:9.5px;letter-spacing:-.3px}.v81-bv{white-space:nowrap}</style>
+<style id="v545-vet-visible-css">
+#health .vet-priority{border:2px solid #4e8a5e!important;background:#e4f1e1!important;padding:16px 15px!important;box-shadow:0 6px 16px rgba(58,89,62,.14)!important}
+#health .vet-priority-icon{width:44px!important;height:44px!important;flex-basis:44px!important;font-size:22px!important;background:#cfe6cc!important}
+#health .vet-priority strong{font-size:18px!important;line-height:1.25!important;font-weight:900!important;color:#1f4a31!important;margin-bottom:7px!important}
+#health .vet-priority p,#health .vet-priority p b{font-size:15px!important;line-height:1.45!important;font-weight:800!important;color:#1f3b2a!important}
+</style>
 <style id="v237-premium-swap-css">
 .v81-enc-b.v237-free{background:#2f7a4a!important;color:#fff!important;border-color:#2f7a4a!important}
 #extraInfoToggle .v237-tag{margin-left:8px;font-size:11.5px;font-weight:800;color:#8a5d12;background:#fff6e0;border:1.5px solid #f0d9a0;border-radius:99px;padding:2px 8px}
