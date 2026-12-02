@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=543;
+  var APP_V=544;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -10299,6 +10299,10 @@ renderStarterStep = function(){
       if(txt) return {a:(urgent?'⚠️ Ce que tu décris peut être urgent : contacte ton vétérinaire sans attendre.\n\n':'')+txt+'\n\nJe ne suis pas vétérinaire : en cas de doute, appelle-le.',go:['health','Ma poule ne va pas bien'],sheet:true};
     }
     if(QC_HEALTH.k.some(has)) return QC_HEALTH;
+    /* v544 : œuf de forme / coquille inhabituelle → réponse dédiée (et non « baisse de ponte ») */
+    if((has('oeuf')||(has('coquille')&&['molle','mou','fragile','fele','rugueu','mince','fine'].some(has))) && ['forme','deform','bizarre','etrange','anormal','molle','mou','fragile','fele','rugueu','tache','ondule','sans coquille','coquille fine','coquille mince','petit','minuscule','geant','double jaune','sans jaune','pas normal','pas comme'].some(has)){
+      return {a:"Un œuf de forme ou de coquille inhabituelle arrive de temps en temps, surtout chez une jeune poule qui débute sa ponte, une poule plus âgée, ou après un stress, un coup de chaleur ou un bruit. Ce qui compte, c’est la fréquence.\n\n• Un cas isolé : note-le (avec une photo dans le journal de la poule) et observe.\n• Coquille molle, fine ou rugueuse : vérifie qu’elles ont un aliment complet, de l’eau propre et du calcium à disposition (coquilles d’huîtres broyées). Si tu leur donnes des coquilles d’œufs, nettoie-les, fais-les cuire au four à 120–150 °C pendant 10 à 15 minutes, puis écrase-les finement.\n• Si ça se répète chez la même poule, si elle semble mal, ou en cas d’œuf sans coquille ou de poule qui pousse sans y arriver : demande conseil à un vétérinaire.\n\nJe ne suis pas vétérinaire : en cas de doute, appelle-le.",go:['health','Ma poule ne va pas bien']};
+    }
     if(!poultry && QC_OFFTOPIC.some(has)) return QC_OFF;
     /* v180 : alimentation, d'après « Les bases » et « Je peux leur donner… ? » */
     const FI=(typeof foodItems!=='undefined')?foodItems:[];
