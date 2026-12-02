@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=542;
+  var APP_V=543;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -8844,7 +8844,11 @@ function showStarterResult(){
     const ordered=[
       starterCards.stage[starterAnswers.stage],
       starterCards.goal[starterAnswers.goal],
-      spaceCard?Object.assign({},spaceCard,{text:starterAnswers.space==='medium'?"Tu peux accueillir un petit groupe, compte au moins 4\u00A0m² par poule dans leur parcours, plus si possible. Pense à varier le parcours\u00A0: zones d'ombre, coin pour gratter, endroit sec pour les bains de poussière et abris.":m2+spaceCard.text}):spaceCard
+      spaceCard?Object.assign({},spaceCard,{text:({
+        small:"Compte au moins 4\u00A0m² par poule dans leur parcours, plus si possible. Pense à leur proposer de quoi se percher, s'abriter et faire des bains de poussière. Pense aussi à bien protéger le parcours des prédateurs.",
+        medium:"Tu peux accueillir un petit groupe, compte au moins 4\u00A0m² par poule dans leur parcours, plus si possible. Pense à varier le parcours\u00A0: zones d'ombre, coin pour gratter, endroit sec pour les bains de poussière et abris. Pense aussi à bien protéger le parcours des prédateurs.",
+        large:"Même sur un grand terrain, compte au moins 4\u00A0m² par poule dans leur parcours, plus si possible. Tes poules pourront explorer, gratter et chercher leur nourriture, ce qui est excellent pour leur bien-être. Pense à leur offrir des abris et à bien protéger le parcours des prédateurs."
+      })[starterAnswers.space]||(m2+spaceCard.text)}):spaceCard
     ].filter(Boolean);
 
     cards.innerHTML=
