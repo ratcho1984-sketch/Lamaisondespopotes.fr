@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=540;
+  var APP_V=541;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -8619,7 +8619,7 @@ const starterCards={
       title:'Préparer leur arrivée',
       picto:'equipment',
       icon:'1',
-      text:"Vérifie que tout est prêt avant le jour J\u00A0: poulailler propre et fermé, perchoirs, pondoirs, mangeoire, abreuvoir, et un parcours bien clôturé. Prévois de les laisser quelques jours près du poulailler pour qu'elles s'y habituent."
+      text:"Vérifie que tout est prêt avant le jour J\u00A0: poulailler propre et fermé, perchoirs, pondoirs, mangeoire, abreuvoir, et un parcours bien clôturé. Prévois de les laisser quelques jours près du poulailler pour qu'elles s'y habituent. Vérifie aussi les règles chez toi (lotissement, copropriété) et renseigne-toi auprès de ta mairie\u00A0: une déclaration peut être demandée. Pense aux voisins, surtout si tu envisages un coq."
     },
     arrived:{
       title:'Les premiers jours',
@@ -8850,7 +8850,7 @@ function showStarterResult(){
     cards.innerHTML=
       ordered.map(card=>starterPlanCardHTML(card,false)).join('')+
       starterCards.common.map(card=>starterPlanCardHTML(card,true)).join('')+
-      (starterAnswers.stage==='none'?'<div id="v535Enc" style="margin:4px 0 14px"><button type="button" class="v81-enc" onclick="v81Open(\'parcplus\')"><span class="v81-enc-ic">🛡️</span><span class="v81-enc-t"><b>Aller plus loin pour ton parc</b><small>Pour bien plus d’informations et de sécurité sur ton futur parc</small></span><span class="v81-enc-b"><span class="v81-off">♛ Premium</span><span class="v81-on">♛ Ouvrir ›</span></span></button></div>':'');
+      ((starterAnswers.stage==='none'||starterAnswers.stage==='soon')?'<div id="v535Enc" style="margin:4px 0 14px"><button type="button" class="v81-enc" onclick="v81Open(\'parcplus\')"><span class="v81-enc-ic">🛡️</span><span class="v81-enc-t"><b>Aller plus loin pour ton parc</b><small>Pour bien plus d’informations et de sécurité sur ton futur parc</small></span><span class="v81-enc-b"><span class="v81-off">♛ Premium</span><span class="v81-on">♛ Ouvrir ›</span></span></button></div>':'');
   }
 
   window.scrollTo(0,0);
