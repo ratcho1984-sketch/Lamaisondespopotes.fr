@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=541;
+  var APP_V=542;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -8844,7 +8844,7 @@ function showStarterResult(){
     const ordered=[
       starterCards.stage[starterAnswers.stage],
       starterCards.goal[starterAnswers.goal],
-      spaceCard?Object.assign({},spaceCard,{text:m2+spaceCard.text}):spaceCard
+      spaceCard?Object.assign({},spaceCard,{text:starterAnswers.space==='medium'?"Tu peux accueillir un petit groupe, compte au moins 4\u00A0m² par poule dans leur parcours, plus si possible. Pense à varier le parcours\u00A0: zones d'ombre, coin pour gratter, endroit sec pour les bains de poussière et abris.":m2+spaceCard.text}):spaceCard
     ].filter(Boolean);
 
     cards.innerHTML=
