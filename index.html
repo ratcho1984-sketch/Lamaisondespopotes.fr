@@ -6689,7 +6689,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
       <div id="starterPlanCards" class="starter-plan"></div>
 
       <div class="starter-result-actions">
-        <button class="primary" type="button" onclick="finishStarterFlow()">Adopter de nouvelles poules</button>
+        <button class="primary" type="button" onclick="go('advice')">Revenir aux conseils</button>
         <button class="starter-redo" type="button" onclick="restartStarterFlow()">Refaire le questionnaire</button>
       </div>
     </div>
@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=537;
+  var APP_V=538;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
