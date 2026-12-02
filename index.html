@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=534;
+  var APP_V=535;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -8847,6 +8847,7 @@ function showStarterResult(){
 
     cards.innerHTML=
       ordered.map(card=>starterPlanCardHTML(card,false)).join('')+
+      (starterAnswers.stage==='none'?'<div id="v535Enc" style="margin:4px 0 14px"><button type="button" class="v81-enc" onclick="v81Open(\'parcplus\')"><span class="v81-enc-ic">🛡️</span><span class="v81-enc-t"><b>Aller plus loin pour ton parc</b><small>Pour bien plus d’informations et de sécurité sur ton futur parc</small></span><span class="v81-enc-b"><span class="v81-off">♛ Premium</span><span class="v81-on">♛ Ouvrir ›</span></span></button></div>':'')+
       starterCards.common.map(card=>starterPlanCardHTML(card,true)).join('');
   }
 
