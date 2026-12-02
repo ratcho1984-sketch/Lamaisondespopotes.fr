@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=539;
+  var APP_V=540;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -8839,12 +8839,12 @@ function showStarterResult(){
 
   const cards=document.getElementById('starterPlanCards');
   if(cards){
-    const stageCard=starterCards.stage[starterAnswers.stage];
-    const m2=starterAnswers.space==='small'?' Il faut à minima 4\u00A0m² par poule dans leur parcours.':' Compte au moins 4\u00A0m² par poule dans leur parcours, plus si possible.';
+    const m2='Compte au moins 4\u00A0m² par poule dans leur parcours, plus si possible. ';
+    const spaceCard=starterCards.space[starterAnswers.space];
     const ordered=[
-      stageCard&&starterAnswers.stage==='none'?Object.assign({},stageCard,{text:stageCard.text+m2}):stageCard,
+      starterCards.stage[starterAnswers.stage],
       starterCards.goal[starterAnswers.goal],
-      starterCards.space[starterAnswers.space]
+      spaceCard?Object.assign({},spaceCard,{text:m2+spaceCard.text}):spaceCard
     ].filter(Boolean);
 
     cards.innerHTML=
