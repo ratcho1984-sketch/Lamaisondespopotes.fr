@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=536;
+  var APP_V=537;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -8613,7 +8613,7 @@ const starterCards={
       title:'Avant de te lancer',
       picto:'before',
       icon:'1',
-      text:"Des poules, c'est un engagement de plusieurs années\u00A0: soins quotidiens, nettoyage du poulailler, quelqu'un pour s'en occuper pendant tes vacances, et une présence même en hiver. Prends le temps de préparer leur installation avant leur arrivée. Vérifie les règles chez toi (lotissement, copropriété) et renseigne-toi auprès de ta mairie : une déclaration peut être demandée. Pense aussi aux voisins, surtout si tu envisages un coq. Compte au moins 4 m² par poule dans leur parcours, plus si possible."
+      text:"Des poules, c'est un engagement de plusieurs années\u00A0: soins quotidiens, nettoyage du poulailler, quelqu'un pour s'en occuper pendant tes vacances, l'application crée une checklist pour tes absences. Prends le temps de préparer leur installation avant leur arrivée. Vérifie les règles chez toi (lotissement, copropriété) et renseigne-toi auprès de ta mairie : une déclaration peut être demandée. Pense aussi aux voisins, surtout si tu envisages un coq."
     },
     soon:{
       title:'Préparer leur arrivée',
@@ -8839,8 +8839,10 @@ function showStarterResult(){
 
   const cards=document.getElementById('starterPlanCards');
   if(cards){
+    const stageCard=starterCards.stage[starterAnswers.stage];
+    const m2=starterAnswers.space==='small'?' Il faut à minima 4\u00A0m² par poule dans leur parcours.':' Compte au moins 4\u00A0m² par poule dans leur parcours, plus si possible.';
     const ordered=[
-      starterCards.stage[starterAnswers.stage],
+      stageCard&&starterAnswers.stage==='none'?Object.assign({},stageCard,{text:stageCard.text+m2}):stageCard,
       starterCards.goal[starterAnswers.goal],
       starterCards.space[starterAnswers.space]
     ].filter(Boolean);
