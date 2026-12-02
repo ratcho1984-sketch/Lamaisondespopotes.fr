@@ -6906,7 +6906,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=530;
+  var APP_V=531;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -11111,10 +11111,11 @@ renderStarterStep = function(){
   window.v81Demo=function(on){ demo=on; rerender(); };
 
   /* ---------- Petits graphiques en barres (une seule série, une seule couleur) ---------- */
-  function bars(items,unit){
+  function bars(items,unit,pick,sel){
     const max=Math.max(1,...items.map(i=>i.v)), top=items.findIndex(i=>i.v===max&&i.v>0);
-    return `<div class="v81-chart"><div class="v81-read" aria-live="polite">Touche une barre pour voir le détail</div>
-      <div class="v81-bars">${items.map((it,i)=>`<button type="button" class="v81-bar" data-t="${esc(it.full||it.l)} : ${it.v} ${esc(unit)}" aria-label="${esc(it.full||it.l)} : ${it.v} ${esc(unit)}"><span class="v81-bv">${i===top?it.v:''}</span><span class="v81-bf" style="height:${it.v>0?Math.max(3,it.v/max*100):0}%"></span></button>`).join('')}</div>
+    const selIt=(sel!=null&&items[sel])?items[sel]:null;
+    return `<div class="v81-chart"${pick?` data-pick="${pick}"`:''}><div class="v81-read" aria-live="polite">${selIt?esc(selIt.full||selIt.l)+' : '+selIt.v+' '+esc(unit):'Touche une barre pour voir le détail'}</div>
+      <div class="v81-bars">${items.map((it,i)=>`<button type="button" class="v81-bar${i===sel?' on':''}" data-i="${i}" data-t="${esc(it.full||it.l)} : ${it.v} ${esc(unit)}" aria-label="${esc(it.full||it.l)} : ${it.v} ${esc(unit)}"><span class="v81-bv">${i===top?it.v:''}</span><span class="v81-bf" style="height:${it.v>0?Math.max(3,it.v/max*100):0}%"></span></button>`).join('')}</div>
       <div class="v81-bx">${items.map(it=>`<span>${esc(it.l)}${it.s?`<i>${it.s}</i>`:''}</span>`).join('')}</div></div>`;
   }
   function hbars(items,unit){
@@ -11125,6 +11126,7 @@ renderStarterStep = function(){
     const b=e.target.closest('.v81-bar'); if(!b) return;
     const ch=b.closest('.v81-chart'); ch.querySelectorAll('.v81-bar').forEach(x=>x.classList.toggle('on',x===b));
     ch.querySelector('.v81-read').textContent=b.dataset.t;
+    if(ch.dataset.pick&&typeof window[ch.dataset.pick]==='function') window[ch.dataset.pick](+b.dataset.i);
   });
 
   /* ---------- Écran générique des services Premium ---------- */
@@ -11242,7 +11244,7 @@ renderStarterStep = function(){
   window.v81Bilan=o=>{ bilanOff=o; rerender(); };
 
   /* ---------- 2. Ponte : graphiques ---------- */
-  let pRange=6, pHen=null;
+  let pRange=6, pHen=null, pSel=null;
   F.pontePlus={icon:'📈',title:'Évolution de la ponte',free:false,
     pitch:'Suis la ponte mois par mois, poule par poule, au fil des saisons.',
     bullets:['Graphiques sur 3, 6, 12 mois, 2 ans, 3 ans ou tout l’historique','Le détail de chaque Popote','Les saisons en repère, et l’export de ton historique'],
@@ -11250,24 +11252,26 @@ renderStarterStep = function(){
       const now=new Date(), list=recs(), items=[];
       let nM=pRange; if(pRange===0){ const first=list.reduce((mn,r)=>Math.min(mn,r.createdAt),Date.now()); const fd=new Date(first); nM=Math.max(1,(now.getFullYear()-fd.getFullYear())*12+now.getMonth()-fd.getMonth()+1); }
       const byYear=nM>12;
-      if(byYear){ const a0=monthStart(now.getFullYear(),now.getMonth()-nM+1), y0=new Date(a0).getFullYear(); for(let y=y0;y<=now.getFullYear();y++){ items.push({l:String(y),full:'Année '+y,v:sum(list,Math.max(a0,new Date(y,0,1).getTime()),Math.min(new Date(y+1,0,1).getTime(),Date.now()+1),pHen)}); } }
-      else for(let i=nM-1;i>=0;i--){ const y=now.getFullYear(), m=now.getMonth()-i, d=new Date(y,m,1); items.push({l:MSHORT[d.getMonth()].replace('.',''),s:SEASON_EMO(d.getMonth()),full:MONTHS[d.getMonth()]+' '+d.getFullYear(),v:sum(list,monthStart(y,m),monthStart(y,m+1),pHen)}); }
+      if(byYear){ const a0=monthStart(now.getFullYear(),now.getMonth()-nM+1), y0=new Date(a0).getFullYear(); for(let y=y0;y<=now.getFullYear();y++){ const ia=Math.max(a0,new Date(y,0,1).getTime()), ib=Math.min(new Date(y+1,0,1).getTime(),Date.now()+1); items.push({l:String(y),full:'Année '+y,a:ia,b:ib,v:sum(list,ia,ib,pHen)}); } }
+      else for(let i=nM-1;i>=0;i--){ const y=now.getFullYear(), m=now.getMonth()-i, d=new Date(y,m,1); items.push({l:MSHORT[d.getMonth()].replace('.',''),s:SEASON_EMO(d.getMonth()),full:MONTHS[d.getMonth()]+' '+d.getFullYear(),a:monthStart(y,m),b:monthStart(y,m+1),v:sum(list,monthStart(y,m),monthStart(y,m+1),pHen)}); }
+      const selIt=(pSel!=null&&items[pSel])?items[pSel]:null;
       const total=items.reduce((s,i)=>s+i.v,0), bestM=items.reduce((p,q)=>q.v>p.v?q:p,items[0]);
       const a=monthStart(now.getFullYear(),now.getMonth()-nM+1);
-      const per=popotes.filter(h=>!v359NL(h)).map(h=>({l:h.name,v:sum(list,a,Date.now()+1,h.id)})).sort((p,q)=>q.v-p.v);
-      const _pT=per.reduce((s,x)=>s+x.v,0),_aT=sum(list,a,Date.now()+1,null),_unk=_aT-_pT; if(_unk>0) per.push({l:'Pondeuse inconnue',v:_unk});
+      const ra=selIt?selIt.a:a, rb=selIt?selIt.b:Date.now()+1;
+      const per=popotes.filter(h=>!v359NL(h)).map(h=>({l:h.name,v:sum(list,ra,rb,h.id)})).sort((p,q)=>q.v-p.v);
+      const _pT=per.reduce((s,x)=>s+x.v,0),_aT=sum(list,ra,rb,null),_unk=_aT-_pT; if(_unk>0) per.push({l:'Pondeuse inconnue',v:_unk});
       body.innerHTML=`${demoBar()}
         <div class="v81-seg2">${[[3,'3 mois'],[6,'6 mois'],[12,'12 mois'],[24,'2 ans'],[36,'3 ans'],[0,'Tout']].map(([r,t])=>`<button type="button" class="${pRange===r?'on':''}" onclick="v81Ponte(${r})">${t}</button>`).join('')}</div>
         <div class="v81-chips"><button type="button" class="${pHen==null?'on':''}" onclick="v81PonteHen(null)">Toutes</button>${popotes.filter(h=>!v359NL(h)).map(h=>`<button type="button" class="${pHen===h.id?'on':''}" onclick="v81PonteHen('${h.id}')">${esc(h.name)}</button>`).join('')}</div>
         <h3 class="v81-h">${pHen?esc(henName(pHen)):'Toutes les Popotes'} · œufs par ${byYear?'année':'mois'}</h3>
-        ${bars(items,'œufs')}
+        ${bars(items,'œufs','v81PonteSel',pSel)}
         ${byYear?'':'<p class="v81-legend">❄️ hiver · 🌱 printemps · ☀️ été · 🍂 automne</p>'}
         <div class="v81-tiles">
           <div><b>${total}</b><span>œufs sur ${nM>12?(nM%12?(nM/12).toFixed(1).replace('.',','):nM/12)+' an'+(nM>=24?'s':''):nM+' mois'}</span></div>
           <div><b>${Math.round(total/nM)}</b><span>par mois en moyenne</span></div>
           <div><b>${total?esc(byYear?bestM.l:bestM.full.split(' ')[0]):'—'}</b><span>${byYear?'meilleure année':'meilleur mois'}</span></div>
         </div>
-        ${pHen?'':`<h3 class="v81-h">Par Popote sur la période</h3>${hbars(per,'œufs')}`}
+        ${pHen?'':`<h3 class="v81-h">${selIt?'Par Popote · '+esc(selIt.full):'Par Popote sur la période'}</h3>${selIt?'<button type="button" class="v81-link" style="margin:0 0 8px" onclick="v81PonteSel(null)">Voir toute la période ›</button>':''}${hbars(per,'œufs')}`}
         ${!list.length&&!demo?`<div class="v81-empty">Aucune ponte enregistrée pour l’instant. Les graphiques se construisent au fil de tes enregistrements.<button type="button" onclick="v81Demo(true)">Voir un exemple</button></div>`:''}
         <div class="v81-queen"><span class="v232-elo v268-loupe-c">🔍</span><p><b>Le regard d’Élodie</b>Une courbe qui baisse en automne et en hiver, c’est le rythme habituel de beaucoup de poules. Ce qui mérite ton attention, c’est un arrêt brutal chez une seule poule, surtout avec d’autres changements de comportement.</p></div>
         <button type="button" class="v81-link" onclick="v81Export()">📥 Exporter tout mon historique (tableur)</button>`;
@@ -11296,7 +11300,8 @@ renderStarterStep = function(){
         <div class="v81-queen"><span class="v232-elo v268-loupe-c">🔍</span><p><b>Le regard d’Élodie</b>Une ponte qui varie d’une semaine à l’autre est normale. Ce qui mérite ton attention, c’est un arrêt brutal accompagné d’autres changements chez une poule.</p></div>
         <div style="margin:14px 0 4px"><button type="button" class="v81-enc" onclick="v81Open('pontePlus')"><span class="v81-enc-ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="1.2" fill="#e8843c"/><rect x="9.8" y="7" width="4.5" height="14" rx="1.2" fill="#6b3fa0"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2" fill="#3a9a5c"/></svg></span><span class="v81-enc-t"><b>Aller plus loin dans le suivi</b><small>Suivre la ponte sur plusieurs mois et années. Comparer tes poules entre elles, c’est là que se voient les vrais rythmes ! Exporter tout ton historique pour ton vétérinaire.</small></span><span class="v81-enc-b"><span class="v81-off">♛ Premium</span><span class="v81-on">♛ Ouvrir ›</span></span></button></div>`;
     }};
-  window.v81Ponte=r=>{ pRange=r; rerender(); };
+  window.v81Ponte=r=>{ pRange=r; pSel=null; rerender(); };
+  window.v81PonteSel=i=>{ pSel=(i===pSel?null:i); rerender(); };
   window.v81PonteHen=id=>{ pHen=id; rerender(); };
   window.v81Export=function(){
     const rows=[['Date','Heure','Poule','Nombre','Aspect','Note']].concat(recs().slice().sort((a,b)=>a.createdAt-b.createdAt).map(r=>{ const d=new Date(r.createdAt); return [d.toLocaleDateString('fr-FR'),d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),r.henName||henName(r.henId)||'Non identifiée',r.count,r.aspect==='unusual'?'Inhabituel':r.aspect==='unknown'?'Non renseigné':'Normal',r.note||'']; }));
