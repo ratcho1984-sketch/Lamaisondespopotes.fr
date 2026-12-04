@@ -6905,7 +6905,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=551;
+  var APP_V=552;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -14694,6 +14694,85 @@ try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persiste
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(autoPause,500); });
 })();
 </script>
+<script id="v552-renouvellement-js">
+/* v552 : rappel de renouvellement d'un traitement, fixé par l'utilisateur (1 semaine, 15 jours, 1 mois ou délai libre).
+   Compté à partir de la fin du traitement (ou de son début s'il n'a pas de fin). À l'échéance : fenêtre « Il est temps de le redonner ». Premium. */
+(function(){
+  function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function today(){ return iso(new Date()); }
+  function fr(d){ var p=String(d||'').split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:''; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function prem(){ try{ return !!(window.v81IsPremium&&v81IsPremium()); }catch(e){ return false; } }
+  function add(base,n,u){ var d=new Date(base+'T12:00:00'); if(isNaN(d)) d=new Date(); if(u==='m') d.setMonth(d.getMonth()+n); else d.setDate(d.getDate()+n*(u==='s'?7:1)); return iso(d); }
+  function lab(n,u){ return n+' '+(u==='m'?'mois':(u==='s'?'semaine':'jour')+(n>1?'s':'')); }
+  function spec(){
+    var v=document.getElementById('v552R'); if(!v||!v.value) return null;
+    if(v.value==='1s') return {n:1,u:'s'}; if(v.value==='15j') return {n:15,u:'j'}; if(v.value==='1m') return {n:1,u:'m'};
+    var n=parseInt(document.getElementById('v552N').value,10); if(!(n>0)) return null; return {n:n,u:document.getElementById('v552U').value};
+  }
+  function preview(){
+    var x=document.getElementById('v552X'), v=document.getElementById('v552R'), p=document.getElementById('v552P'); if(!v) return;
+    x.style.display=v.value==='x'?'':'none';
+    var sp=spec(); if(!sp){ p.textContent=v.value==='x'?'Indique un nombre pour fixer le rappel.':''; return; }
+    var base=(document.getElementById('v245E').value||document.getElementById('v245S').value||today());
+    p.textContent='🔔 Rappel prévu le '+fr(add(base,sp.n,sp.u))+' (dans '+lab(sp.n,sp.u)+' après '+(document.getElementById('v245E').value?'la fin du traitement':'le début du traitement')+').';
+  }
+  window.v552Init=function(t){
+    var v=document.getElementById('v552R'); if(!v) return;
+    var r=t&&t.renew;
+    if(r){ if(r.n===1&&r.u==='s') v.value='1s'; else if(r.n===15&&r.u==='j') v.value='15j'; else if(r.n===1&&r.u==='m') v.value='1m'; else { v.value='x'; document.getElementById('v552N').value=r.n; document.getElementById('v552U').value=r.u; } }
+    ['v552R','v552N','v552U','v245S','v245E'].forEach(function(id){ var e=document.getElementById(id); if(e){ e.addEventListener('change',preview); e.addEventListener('input',preview); } });
+    preview();
+  };
+  window.v552Read=function(nt){
+    var sp=spec(); if(!sp) return null;
+    return {n:sp.n,u:sp.u,date:add(nt.end||nt.start||today(),sp.n,sp.u)};
+  };
+  /* ----- échéance ----- */
+  function due(){
+    var t=today(), out=[];
+    try{ (popotes||[]).forEach(function(h){ var x=h&&h.treatment; if(!x||!x.renew||!x.renew.date) return; if(x.renew.date>t) return; if(x.renew.snooze&&x.renew.snooze>t) return; out.push(h); }); }catch(e){}
+    return out;
+  }
+  function save(){ try{ window.v58Persist&&window.v58Persist(); }catch(e){} try{ var h=currentProfileHen(); if(h&&document.getElementById('profile')&&document.getElementById('profile').classList.contains('active')) renderHenProfile(); }catch(e){} }
+  function renewed(h){
+    var x=h.treatment, t=today(), r=x.renew;
+    var past=Object.assign({},x,{stopped:t,renewed:true}); delete past.hasPhoto; delete past.renew; (h.treatmentHistory=h.treatmentHistory||[]).push(past);
+    var len=0; if(x.start&&x.end){ len=Math.round((new Date(x.end+'T12:00:00')-new Date(x.start+'T12:00:00'))/86400000); }
+    x.start=t; x.end=len>0?add(t,len,'j'):''; x.done=[];
+    x.renew={n:r.n,u:r.u,date:add(x.end||t,r.n,r.u)};
+  }
+  var shown=false;
+  window.v552Show=function(){
+    if(!prem()||shown) return; var list=due(); if(!list.length) return;
+    if(document.querySelector('.v249-bg,.v186-bg,.v245-bg')) return;
+    shown=true;
+    var groups=[], used={};
+    list.forEach(function(h,i){ if(used[i]) return; used[i]=1; var x=h.treatment, g=[h];
+      if(h.parkIndex!=null&&h.parkIndex!=='') list.forEach(function(h2,j){ if(used[j]) return; var y=h2.treatment; if(h2.parkIndex===h.parkIndex&&y.type===x.type&&(y.name||'')===(x.name||'')&&(y.dose||'')===(x.dose||'')&&y.renew.date===x.renew.date){ used[j]=1; g.push(h2); } });
+      groups.push(g); });
+    var LAB={medical:'Traitement médical',vitamine:'Vitamines',vermifuge:'Vermifuge',autre:'Autre traitement'};
+    var bg=document.createElement('div'); bg.className='v249-bg';
+    var html='<div class="v249-box" role="dialog" aria-label="Renouveler un traitement"><h4>🔁 Il est temps de le redonner</h4><p>Tu avais demandé un rappel pour :</p>';
+    groups.forEach(function(g,gi){ var x=g[0].treatment, names=g.map(function(h){ return esc(h.name||'Poule'); }).join(', ');
+      html+='<div class="v249-it"><div class="v249-grp-ico">🔁</div><div><b>'+names+'</b>'+esc(LAB[x.type]||'Traitement')+(x.name?' · '+esc(x.name):'')+(x.dose?'<br>Dose : <b style="display:inline;font-size:14px">'+esc(x.dose)+'</b>':'')+'<br><small>Rappel prévu le '+fr(x.renew.date)+'</small>'+
+        '<br><button type="button" data-a="ok" data-g="'+gi+'">Je le redonne aujourd’hui ✓</button> <button type="button" data-a="later" data-g="'+gi+'" style="background:#fff;color:#224f37;border:1px solid #cfe0cd">Plus tard</button> <button type="button" data-a="stop" data-g="'+gi+'" style="background:#fff;color:#a0452d;border:1px solid #f0d2c4">Plus de rappel</button></div></div>'; });
+    html+='<div class="v249-vet">Suis l’ordonnance de ton vétérinaire. Au moindre doute sur une nouvelle prise, demande-lui conseil.</div><button type="button" class="v249-close">Fermer</button></div>';
+    bg.innerHTML=html; document.body.appendChild(bg);
+    bg.querySelectorAll('button[data-a]').forEach(function(b){ b.onclick=function(){
+      var g=groups[+b.dataset.g], a=b.dataset.a, t=today();
+      g.forEach(function(h){ var x=h.treatment; if(a==='ok') renewed(h); else if(a==='later'){ x.renew.snooze=add(t,1,'j'); } else if(a==='stop'){ x.renew=null; } });
+      save(); b.closest('.v249-it').style.opacity='.5'; b.parentNode.innerHTML='<small>'+(a==='ok'?'✓ Noté, prochain rappel programmé':(a==='later'?'On te le redit demain':'Rappel supprimé'))+'</small>';
+      try{ if(a==='ok') toast('Traitement renouvelé ✓'); }catch(e){}
+    }; });
+    bg.querySelector('.v249-close').onclick=function(){ bg.remove(); };
+    bg.addEventListener('click',function(e){ if(e.target===bg) bg.remove(); });
+  };
+  function tryShow(){ var k=0; (function loop(){ if(shown) return; if(document.querySelector('.v249-bg,.v186-bg,.v245-bg')&&k++<12) return setTimeout(loop,1500); window.v552Show(); })(); }
+  setTimeout(tryShow,3000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ shown=false; setTimeout(tryShow,1200); } });
+})();
+</script>
 <style id="v237-premium-swap-css">
 .v81-enc-b.v237-free{background:#2f7a4a!important;color:#fff!important;border-color:#2f7a4a!important}
 #extraInfoToggle .v237-tag{margin-left:8px;font-size:11.5px;font-weight:800;color:#8a5d12;background:#fff6e0;border:1.5px solid #f0d9a0;border-radius:99px;padding:2px 8px}
@@ -14880,7 +14959,7 @@ body:not(.v81-prem) .v81-link[onclick="v81Export()"]::after{display:block!import
     labels(document.getElementById('v245Type'));
     document.getElementById('v245Type').value=t?t.type:'aucun';
     var sum=document.getElementById('v245Sum');
-    if(t){ sum.style.display=''; sum.innerHTML='<span>'+esc(LAB[t.type])+(t.name?' · '+esc(t.name):'')+'<small>'+[t.dose?'Dose : '+esc(t.dose):'',t.freq?esc(t.freq):'',t.end?'jusqu’au '+fr(t.end):''].filter(Boolean).join(' · ')+(t.hasPhoto?' · 📄 ordonnance':'')+'</small></span><i>›</i>'; }
+    if(t){ sum.style.display=''; sum.innerHTML='<span>'+esc(LAB[t.type])+(t.name?' · '+esc(t.name):'')+'<small>'+[t.dose?'Dose : '+esc(t.dose):'',t.freq?esc(t.freq):'',t.end?'jusqu’au '+fr(t.end):''].filter(Boolean).join(' · ')+(t.hasPhoto?' · 📄 ordonnance':'')+(t.renew&&t.renew.date?' · 🔁 rappel le '+fr(t.renew.date):'')+'</small></span><i>›</i>'; }
     else sum.style.display='none';
   }
   function prem(){ try{ return !!(window.v81IsPremium&&v81IsPremium()); }catch(e){ return false; } }
@@ -14909,6 +14988,9 @@ body:not(.v81-prem) .v81-link[onclick="v81Export()"]::after{display:block!import
       '<label for="v245F">Quand et comment</label><input id="v245F" maxlength="80" value="'+esc(t.freq)+'" placeholder="Ex. 2 fois par jour, dans l’eau de boisson">'+
       '<small style="color:#5d6b60;font-size:12.5px;margin-top:6px">🔔 Un rappel s’ouvrira à chaque ouverture de l’appli, du début à la fin du traitement, tant qu’il n’est pas noté comme donné.</small><div class="v245-two"><div><label for="v245S">Début</label><input id="v245S" type="date" value="'+esc(t.start||new Date().toISOString().slice(0,10))+'"></div><div><label for="v245E">Fin</label><input id="v245E" type="date" value="'+esc(t.end)+'"></div></div>'+
       '<label for="v245W">Œufs à ne pas consommer jusqu’au <small>(si le vétérinaire l’indique)</small></label><input id="v245W" type="date" value="'+esc(t.eggs)+'">'+
+      '<label for="v552R">🔁 Me rappeler de le redonner <small>(rappel que tu fixes toi-même)</small></label><select id="v552R"><option value="">Pas de rappel</option><option value="1s">Dans 1 semaine</option><option value="15j">Dans 15 jours</option><option value="1m">Dans 1 mois</option><option value="x">Autre délai…</option></select>'+
+      '<div class="v245-two" id="v552X" style="display:none"><div><label for="v552N">Dans combien de temps ?</label><input id="v552N" type="number" min="1" max="999" inputmode="numeric" placeholder="Ex. 8"></div><div><label for="v552U">Unité</label><select id="v552U"><option value="j">jours</option><option value="s" selected>semaines</option><option value="m">mois</option></select></div></div>'+
+      '<small id="v552P" style="color:#5d6b60;font-size:12.5px"></small>'+
       '<label>Ordonnance du vétérinaire <small>(photo, facultatif)</small></label><div class="v245-ph" id="v245Ph"></div>'+
       '<input id="v245File" type="file" accept="image/*" style="display:none">'+
       '<label for="v245Note">Notes <small>(conseils du vétérinaire, observations)</small></label><textarea id="v245Note" maxlength="400" placeholder="Ex. surveiller l’appétit, la rappeler dans 5 jours">'+esc(t.note)+'</textarea>'+
@@ -14931,6 +15013,7 @@ body:not(.v81-prem) .v81-link[onclick="v81Export()"]::after{display:block!import
     }
     drawPh(null); if(t.hasPhoto) getPh(h.id).then(function(v){ if(photoTmp===undefined&&v) drawPh(v); });
     file.onchange=function(){ var f=file.files&&file.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ var img=new Image(); img.onload=function(){ var m=1600, k=Math.min(1,m/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); photoTmp=c.toDataURL('image/jpeg',.82); drawPh(photoTmp); }; img.onerror=function(){ photoTmp=r.result; drawPh(photoTmp); }; img.src=r.result; }; r.readAsDataURL(f); file.value=''; };
+    try{ window.v552Init&&window.v552Init(t); }catch(e){}
     // Toggle groupe : autres poules du même parc
     var hpi=h.parkIndex; var grpHens=(popotes||[]).filter(function(p){ return p&&p.id!==h.id&&hpi!=null&&hpi!==''&&p.parkIndex!=null&&p.parkIndex!==''&&p.parkIndex===hpi; });
     var gw=document.getElementById('v245GroupWrap'),gl=document.getElementById('v245GroupLabel');
@@ -14944,12 +15027,13 @@ body:not(.v81-prem) .v81-link[onclick="v81Export()"]::after{display:block!import
     document.getElementById('v245Save').onclick=function(){
       var g=function(id){ return document.getElementById(id).value.trim(); };
       var nt={type:g('v245T'),name:g('v245N'),dose:g('v245D'),freq:g('v245F'),start:g('v245S'),end:g('v245E'),eggs:g('v245W'),note:g('v245Note'),hasPhoto:photoTmp===undefined?!!t.hasPhoto:!!photoTmp};
+      nt.renew=window.v552Read?window.v552Read(nt):null;
       if(photoTmp!==undefined) putPh(h.id,photoTmp);
       h.treatment=nt;
       var gcb=document.getElementById('v245Group');
       var applied=1;
       if(gcb&&gcb.checked){
-        var ntG={type:nt.type,name:nt.name,dose:nt.dose,freq:nt.freq,start:nt.start,end:nt.end,eggs:nt.eggs,note:nt.note,hasPhoto:false};
+        var ntG={type:nt.type,name:nt.name,dose:nt.dose,freq:nt.freq,start:nt.start,end:nt.end,eggs:nt.eggs,note:nt.note,hasPhoto:false,renew:nt.renew?Object.assign({},nt.renew):null};
         grpHens.forEach(function(p){ p.treatment=ntG; applied++; });
       }
       try{ window.v58Persist&&window.v58Persist(); }catch(e){}
