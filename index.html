@@ -6905,7 +6905,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=550;
+  var APP_V=551;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -14646,6 +14646,54 @@ try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persiste
 </style>
 <style id="v533-bar-values-css">.v81-bars:has(.v81-bar:nth-child(9)) .v81-bv{font-size:9.5px;letter-spacing:-.3px}.v81-bv{white-space:nowrap}</style>
 <style id="v548-vet-css">#health .vet-priority p.v547-vet{margin:0!important;font-size:14px!important;line-height:1.45!important;font-weight:500!important;color:#33503c!important}#health .vet-priority p.v547-vet b{font-size:14px!important;font-weight:800!important}</style><style id="v546-sub-css">#health .v546-sub{margin:-8px 0 12px;font-size:14px;line-height:1.45;color:#5f675f}</style>
+<script id="v551-statut-ponte-js">
+/* v551 : le « statut actuel » suit les œufs attribués. Un œuf attribué → « Pond ». 7 jours sans œuf attribué (alors que le parc en a eu) → « Au repos ».
+   Jamais touché : coqs, poules en couvaison ou en mue, poules sans œuf attribué, statut choisi à la main depuis moins de 7 jours. */
+(function(){
+  var DAY=86400000;
+  function save(){ try{ window.v58Persist&&window.v58Persist(); }catch(e){} }
+  function redraw(){ try{ renderPopotes(); }catch(e){} try{ var h=currentProfileHen(); if(h&&document.getElementById('profile')&&document.getElementById('profile').classList.contains('active')) renderHenProfile(); }catch(e){} }
+  function isCoq(h){ try{ return !!v359NL(h); }catch(e){ return h&&h.sex==='coq'; } }
+  var base=window.saveEgg;
+  if(typeof base==='function') window.saveEgg=function(){
+    var before=new Set(eggRecords);
+    var r=base.apply(this,arguments);
+    try{
+      var changed=false;
+      eggRecords.forEach(function(x){
+        if(before.has(x)||!(x.count>0)||!x.henId) return;
+        var h=popotes.find(function(p){ return p.id===x.henId; });
+        if(h&&!isCoq(h)&&!h.laying&&!h.brooding&&!h.molting){ h.laying=true; changed=true; }
+      });
+      if(changed){ save(); redraw(); }
+    }catch(e){}
+    return r;
+  };
+  function autoPause(){
+    try{
+      var now=Date.now(), lim=now-7*DAY, changed=false;
+      var recent=eggRecords.filter(function(x){ return x.count>0&&x.createdAt>=lim; });
+      if(!recent.some(function(x){ return x.henId; })) return;          // l'utilisateur n'a rien enregistré d'attribué cette semaine
+      if(recent.some(function(x){ return !x.henId; })) return;          // des œufs « pondeuse inconnue » récents : on ne sait pas qui a pondu
+      popotes.forEach(function(h){
+        if(!h||isCoq(h)||!h.laying||h.brooding||h.molting) return;
+        if(h.v551Manual&&h.v551Manual>=lim) return;
+        var mine=eggRecords.filter(function(x){ return x.henId===h.id&&x.count>0; });
+        if(!mine.length) return;                                         // n'attribue pas ses œufs à cette poule : statut manuel
+        if(mine.some(function(x){ return x.createdAt>=lim; })) return;
+        if(h.arrival){ var a=Date.parse(h.arrival); if(a&&a>lim) return; }
+        h.laying=false; changed=true;
+      });
+      if(changed){ save(); redraw(); }
+    }catch(e){}
+  }
+  var sv=window.v230SetStatus;
+  if(typeof sv==='function') window.v230SetStatus=function(){ try{ var h=currentProfileHen(); if(h) h.v551Manual=Date.now(); }catch(e){} return sv.apply(this,arguments); };
+  window.v551AutoPause=autoPause;
+  setTimeout(autoPause,1500);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(autoPause,500); });
+})();
+</script>
 <style id="v237-premium-swap-css">
 .v81-enc-b.v237-free{background:#2f7a4a!important;color:#fff!important;border-color:#2f7a4a!important}
 #extraInfoToggle .v237-tag{margin-left:8px;font-size:11.5px;font-weight:800;color:#8a5d12;background:#fff6e0;border:1.5px solid #f0d9a0;border-radius:99px;padding:2px 8px}
