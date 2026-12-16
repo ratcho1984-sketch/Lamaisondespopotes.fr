@@ -6897,7 +6897,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=565;
+  var APP_V=566;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -9631,7 +9631,7 @@ const foodSeasonData=[
    give:['Potirons et courges, avec leurs graines','Courgettes (si encore disponibles)','Chou ou feuilles de chou','Un peu de blé ou d’avoine en fin de journée : en petite quantité, et pas tous les jours','Des vers de farine séchés : en petite quantité, c’est un bon apport de protéines pendant la mue'],
    care:['C’est la saison de la mue : les plumes sont principalement constituées de kératine, une protéine dont la fabrication nécessite notamment des acides aminés soufrés, comme la méthionine et la cystéine. Ils sont apportés par l’alimentation : garde un aliment complet de qualité comme base.','Pour les aider côté protéines, tu peux leur donner des œufs durs bien cuits et écrasés, quelques fois par semaine.','Il est normal qu’elles pondent moins ou plus du tout pendant cette période.','Laisse les feuilles mortes dans le poulailler et le parc : elles adorent gratter dessous, c’est une belle occupation.']},
   {k:'hiver',e:'❄️',t:'Hiver',
-   give:['Chou à suspendre ou autres fruits de saison, à hauteur de bec','Carottes cuites, données à température ambiante : en cette période, elles préfèrent souvent des légumes cuits plutôt que des épluchures de légumes crus','Des graines de tournesol ou un peu de maïs concassé en fin de journée : ce sont de vraies friandises, à ne pas dépasser environ 10 % de la ration, et pas tous les jours'],
+   give:['Chou, betterave, carotte râpée','Carottes cuites, données à température ambiante : en cette période, elles préfèrent souvent des légumes cuits plutôt que des épluchures de légumes crus','Des graines de tournesol ou un peu de maïs concassé en fin de journée, quelques fois par semaine'],
    care:['Vérifie que l’eau ne gèle pas, matin et soir.','Pas de restes chauds, salés ou épicés.']}
 ];
 
@@ -9770,9 +9770,9 @@ function renderFoodSeason(){
   list.innerHTML=`
     <div class="v482-seg">${foodSeasonData.map(x=>`<button type="button" class="${x.k===s.k?'on':''}" onclick="setFoodSeason('${x.k}')">${x.e} ${x.t}</button>`).join('')}</div>
     <div class="food-season-card v482-card">
-      <h3>${s.e} À leur proposer ${s.k===cur?'en ce moment':(s.k==='printemps'?'au ':'en ')+s.t.toLowerCase()}</h3>
+      <h3>${s.e} À leur proposer ${(s.k==='printemps'?'au ':'en ')+s.t.toLowerCase()}</h3>
       <ul>${s.give.map(g=>`<li>${foodTextHtml(g)}</li>`).join('')}</ul>
-      <small>Ce sont des friandises, en petite quantité : l’aliment complet reste la base.</small>
+      <small>Ce sont des friandises, en petite quantité : l’aliment complet reste la base. Ne pas dépasser environ 10 % de la ration journalière.</small>
     </div>
     <div class="food-season-card v482-card v482-warn">
       <h3>⚠️ Les conseils de la saison</h3>
