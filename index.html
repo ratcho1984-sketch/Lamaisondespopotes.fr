@@ -6264,14 +6264,6 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 
   <div id="foodPanelBasics" class="food-panel">
     <div id="foodBasicsList" class="food-card-list"></div>
-
-    <div class="food-queen-card">
-      <div class="food-queen-head">
-        <div class="food-queen-icon">♛</div>
-        <div class="food-queen-title food-elodie-title">Le regard d’Élodie</div>
-      </div>
-      <p>Nourrir, c'est aussi occuper. Suspends un légume de saison à hauteur de bec&nbsp;: tes poules grattent, cherchent et picorent, comme elles le feraient naturellement. Et observe qui mange&nbsp;: si une poule est toujours écartée de la mangeoire, ajoute un deuxième point de nourriture, un peu à l'écart du premier.</p>
-    </div>
   </div>
 
   <div id="foodPanelCanGive" class="food-panel active">
@@ -6905,7 +6897,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=554;
+  var APP_V=555;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -9785,8 +9777,15 @@ function renderFoodSeason(){
     <div class="food-season-card v482-card v482-warn">
       <h3>⚠️ Les conseils de la saison</h3>
       <ul>${s.care.map(g=>`<li>${foodTextHtml(g)}</li>`).join('')}</ul>
-    </div>`;
+    </div>
+    <div class="food-queen-card v553-elo"><div class="food-queen-head"><div class="food-queen-icon">♛</div><div class="food-queen-title food-elodie-title"><span class="v268-loupe">🔍</span>Le regard d’Élodie</div></div><p>${V553_ELO[s.k]||''}</p></div>`;
 }
+const V553_ELO={
+  printemps:"Nourrir, c'est aussi occuper. Avec la terre retournée et l'herbe tendre, laisse tes poules gratter et chercher, comme elles le feraient naturellement. Et observe qui mange\u00A0: si une poule est toujours écartée de la mangeoire, ajoute un deuxième point de nourriture, un peu à l'écart du premier.",
+  ete:"Nourrir, c'est aussi occuper. Quand il fait chaud, propose les friandises fraîches à l'ombre, tôt le matin ou en fin de journée. Et observe qui mange et qui boit\u00A0: si une poule est toujours écartée de la mangeoire ou de l'abreuvoir, ajoute un deuxième point, un peu à l'écart du premier.",
+  automne:"Nourrir, c'est aussi occuper. Pendant la mue, certaines poules sont plus fatigables ou plus irritables : suspends un légume de saison à hauteur de bec pour détourner l'attention. Et observe qui mange\u00A0: si une poule est toujours écartée de la mangeoire, ajoute un deuxième point de nourriture, un peu à l'écart du premier.",
+  hiver:"Nourrir, c'est aussi occuper. Les journées sont courtes et elles passent plus de temps au poulailler\u00A0: suspends un légume de saison à hauteur de bec, elles grattent, cherchent et picorent comme elles le feraient naturellement. Et observe qui mange\u00A0: si une poule est toujours écartée de la mangeoire, ajoute un deuxième point de nourriture, un peu à l'écart du premier."
+};
 
 function foodTextHtml(text){
   return escapeHtml(text)
