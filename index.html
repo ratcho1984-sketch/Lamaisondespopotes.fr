@@ -6897,7 +6897,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=570;
+  var APP_V=571;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -9591,6 +9591,20 @@ const foodItems=[
   {status:'yes',name:'Orties',text:'Riches et appréciées, données hachées ou fanées pour ne plus piquer.'},
   {status:'yes',name:'Pissenlit et trèfle',text:'Elles les trouvent souvent seules dans le parcours.'},
   {status:'yes',name:'Herbe fraîche',text:"À donner courte\u00A0: l'herbe longue peut bloquer le jabot."},
+  {status:'yes',name:"Betterave",text:"Crue, cuite ou en feuilles. Elle peut colorer les fientes en rouge, c’est sans danger."},
+  {status:'yes',name:"Navet et panais",text:"Crus râpés ou cuits, avec leurs fanes."},
+  {status:'yes',name:"Fenouil",text:"Cru ou cuit, bien apprécié."},
+  {status:'yes',name:"Chou-fleur",text:"Cru ou cuit, feuilles comprises."},
+  {status:'yes',name:"Radis (avec leurs fanes)",text:"En petite quantité : un peu piquant."},
+  {status:'yes',name:"Céleri (feuilles et branches)",text:"Hachés finement, en petite quantité."},
+  {status:'yes',name:"Poivron",text:"Le fruit seulement, jamais les feuilles ni les tiges."},
+  {status:'yes',name:"Patate douce cuite",text:"Cuite uniquement, nature et sans sel."},
+  {status:'yes',name:"Œuf dur écrasé",text:"Bien cuit, écrasé avec sa coquille ou non : bon apport de protéines. Jamais cru, pour ne pas leur donner le goût de picorer leurs propres œufs."},
+  {status:'yes',name:"Persil et herbes aromatiques",text:"Persil, thym, menthe, basilic… frais, en petite quantité."},
+  {status:'yes',name:"Figues",text:"Mûres, en petite quantité : elles sont très sucrées."},
+  {status:'yes',name:"Mûres et framboises",text:"Un vrai régal, en petite quantité."},
+  {status:'yes',name:"Coquilles d’œufs",text:"Nettoie-les, fais-les cuire au four à 120–150 °C pendant 10 à 15 minutes (pour éliminer les bactéries), puis écrase-les finement pour qu’elles ne reconnaissent pas un œuf. Un bon apport de calcium."},
+  {status:'yes',name:"Coquilles d’huîtres broyées",text:"À laisser à part, en libre-service : chaque poule en prend selon ses besoins en calcium."},
 
   {status:'moderate',name:'Pain',text:'Sec, en petite quantité et jamais moisi. Il nourrit peu et gonfle dans le jabot.'},
   {status:'moderate',name:'Endive',text:'Crue, en petite quantité : elle est un peu amère.'},
@@ -9602,11 +9616,27 @@ const foodItems=[
   {status:'moderate',name:'Kiwi',text:'Sans la peau, en petite quantité.'},
   {status:'moderate',name:'Raisin',text:'Sucré, quelques grains suffisent.'},
   {status:'moderate',name:'Vers de farine',text:'Très riches en protéines\u00A0: une friandise, surtout utile pendant la mue.'},
-  {status:'moderate',name:'Haricots secs',text:'Uniquement bien cuits. Jamais crus.'},
+  {status:'moderate',name:"Haricots, cuits seulement",text:"Secs ou verts, uniquement bien cuits, nature et sans sel. Crus, ils sont toxiques."},
   {status:'moderate',name:'Lentilles (dont lentilles corail)',text:'Uniquement bien cuites, nature, sans sel. Jamais crues.'},
   {status:'moderate',name:'Pois chiches',text:'Uniquement bien cuits, nature, sans sel. Jamais crus.'},
   {status:'moderate',name:'Ail',text:'En très petite quantité seulement. En grande quantité, l’ail peut être toxique pour les poules.'},
   {status:'moderate',name:'Restes de viande et de poisson',text:'Cuits, sans os ni arêtes, sans sel ni sauce, et en petite quantité.'},
+  {status:'moderate',name:"Graines de tournesol",text:"Grasses : une friandise, à ne pas dépasser environ 10 % de la ration."},
+  {status:'moderate',name:"Blé, orge et avoine",text:"Un peu en fin de journée, en petite quantité et pas tous les jours."},
+  {status:'moderate',name:"Flocons d’avoine",text:"Plutôt réhydratés, en petite quantité."},
+  {status:'moderate',name:"Graines de courge",text:"Une friandise en petite quantité."},
+  {status:'moderate',name:"Épinards et blettes",text:"En petite quantité : trop riches en oxalates, ils gênent l’absorption du calcium."},
+  {status:'moderate',name:"Cerises et prunes",text:"Sans les noyaux, en petite quantité."},
+  {status:'moderate',name:"Yaourt et laitages nature",text:"Yaourt ou fromage blanc nature, sans sucre, en petite quantité."},
+  {status:'moderate',name:"Fromage",text:"Une petite miette de temps en temps : il est gras et salé. Pas de croûte ni de fromage bleu."},
+  {status:'moderate',name:"Lait",text:"En très petite quantité : les poules digèrent mal le lactose."},
+  {status:'moderate',name:"Noix et noisettes",text:"Concassées, nature, en petite quantité : elles sont très grasses."},
+  {status:'moderate',name:"Cacahuètes nature",text:"Nature, jamais salées ni moisies, en petite quantité."},
+  {status:'moderate',name:"Pop-corn nature",text:"Éclaté sans sel, sans sucre ni beurre, en petite quantité. Retire les grains durs non éclatés."},
+  {status:'moderate',name:"Aubergine cuite",text:"Le fruit cuit seulement, jamais les feuilles ni les fleurs."},
+  {status:'moderate',name:"Soupe et potage maison",text:"Tièdes, sans sel, sans crème ni oignon, avec des légumes autorisés : en petite quantité."},
+  {status:'moderate',name:"Purée nature",text:"Maison, sans sel, sans beurre ni lait : en petite quantité."},
+  {status:'moderate',name:"Épluchures de légumes et de fruits",text:"Seulement celles d’aliments autorisés (carotte, courgette, pomme…), bien lavées et non traitées. Pas celles de pomme de terre, d’agrumes, d’avocat ni d’oignon."},
 
   {status:'no',name:'Avocat',text:'Toxique pour les oiseaux.'},
   {status:'no',name:'Agrumes (orange, citron, pamplemousse)',text:'Trop acides : à ne pas donner.'},
@@ -9615,12 +9645,21 @@ const foodItems=[
   {status:'no',name:'Chocolat',text:'Toxique.'},
   {status:'no',name:'Pomme de terre crue, épluchures et parties vertes',text:'Contiennent une substance toxique.'},
   {status:'no',name:'Feuilles et tiges de tomate, tomates vertes',text:'Contiennent une substance toxique.'},
-  {status:'no',name:'Haricots secs crus',text:"Toxiques tant qu'ils ne sont pas cuits."},
   {status:'no',name:'Rhubarbe',text:'Ses feuilles sont toxiques.'},
   {status:'no',name:'Oignon',text:'En quantité, il peut rendre les poules malades.'},
   {status:'no',name:'Aliments moisis',text:'Les moisissures peuvent les rendre malades.'},
   {status:'no',name:'Plats cuisinés, aliments salés, sucrés ou gras',text:'Chips, gâteaux, charcuterie, sauces… à éviter.'},
-  {status:'no',name:'Café et thé',text:'À éviter.'}
+  {status:'no',name:'Café et thé',text:'À éviter.'},
+  {status:'no',name:"Frites et aliments frits",text:"Trop de gras et de sel : à ne pas donner."},
+  {status:'no',name:"Quiche, pizza, tarte salée et gratin",text:"Trop salés et gras (fromage, crème, oignon) : à ne pas donner."},
+  {status:'no',name:"Sauces, mayonnaise, ketchup et crème",text:"Trop de sel, de gras, d’épices, parfois de l’ail ou de l’oignon : à ne pas donner."},
+  {status:'no',name:"Charcuterie",text:"Trop salée, grasse, avec des conservateurs : à ne pas donner."},
+  {status:'no',name:"Croûtes de fromage et fromage bleu",text:"Salées, parfois moisies : à ne pas donner."},
+  {status:'no',name:"Gâteaux, biscuits, viennoiseries et bonbons",text:"Trop de sucre et de gras : à ne pas donner."},
+  {status:'no',name:"Noyaux et gros pépins",text:"Durs à digérer, certains contiennent des substances toxiques : à retirer."},
+  {status:'no',name:"Feuilles et fleurs d’aubergine et de poivron",text:"Même famille que la tomate : elles contiennent une substance toxique."},
+  {status:'no',name:"Tonte de pelouse en tas",text:"Elle fermente vite et peut les rendre malades. L’herbe fraîche et courte au sol convient."},
+  {status:'no',name:"Alcool",text:"Toxique : à ne jamais donner."}
 ];
 
 const foodSeasonData=[
@@ -10303,7 +10342,7 @@ renderStarterStep = function(){
     if(!poultry && QC_OFFTOPIC.some(has)) return QC_OFF;
     /* v180 : alimentation, d'après « Les bases » et « Je peux leur donner… ? » */
     const FI=(typeof foodItems!=='undefined')?foodItems:[];
-    const FSKIP=['grains','grain','cuits','cuit','cuite','crue','crus','secs','seches','feuilles','tiges','parties','vertes','verts','restes','aliments','plats','fruits','rouges','mure','sales','sucres','gras','vers','fraiche','cuisines','legumes'];
+    const FSKIP=['dont','oeuf','oeufs','dur','durs','ecrase','ecrases','coquille','coquilles','nature','cuit','cuits','cuite','cuites','seulement','avec','fanes','petite','pepins','gros','noyaux','tonte','tas','pizza','quiche','tarte','sale','gras','lait','alcool','grains','grain','cuits','cuit','cuite','crue','crus','secs','seches','feuilles','tiges','parties','vertes','verts','restes','aliments','plats','fruits','rouges','mure','sales','sucres','gras','vers','fraiche','cuisines','legumes'];
     const item=FI.find(f=>qcNorm(f.name).split(/[^a-z]+/).filter(w=>w.length>=3&&!FSKIP.includes(w)).some(w=>words.some(x=>x===w||x===w+'s'||x+'s'===w)));
     if(item){ const lab={yes:'Oui ✅',moderate:'Avec modération 🟠',no:'Non ❌'}[item.status]||'';
       return {a:`${item.name} : ${lab}\n${item.text}\n\nRappel : l’aliment complet reste la base, et les friandises ne devraient pas dépasser environ 10 % de la ration. Toute la liste est dans « Je peux leur donner… ? ».`,go:['foodguide','Alimentation']}; }
