@@ -6897,7 +6897,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=558;
+  var APP_V=559;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -9770,7 +9770,7 @@ function renderFoodSeason(){
   list.innerHTML=`
     <div class="v482-seg">${foodSeasonData.map(x=>`<button type="button" class="${x.k===s.k?'on':''}" onclick="setFoodSeason('${x.k}')">${x.e} ${x.t}</button>`).join('')}</div>
     <div class="food-season-card v482-card">
-      <h3>${s.e} À leur proposer ${s.k===cur?'en ce moment':'en '+s.t.toLowerCase()}</h3>
+      <h3>${s.e} À leur proposer ${s.k===cur?'en ce moment':(s.k==='printemps'?'au ':'en ')+s.t.toLowerCase()}</h3>
       <ul>${s.give.map(g=>`<li>${foodTextHtml(g)}</li>`).join('')}</ul>
       <small>Ce sont des friandises, en petite quantité : l’aliment complet reste la base.</small>
     </div>
