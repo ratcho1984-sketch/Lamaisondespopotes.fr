@@ -6897,7 +6897,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=557;
+  var APP_V=558;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -9780,12 +9780,8 @@ function renderFoodSeason(){
     </div>
     <div class="food-queen-card v553-elo"><div class="food-queen-head"><div class="food-queen-icon">♛</div><div class="food-queen-title food-elodie-title"><span class="v268-loupe">🔍</span>Le regard d’Élodie</div></div><p>${V553_ELO[s.k]||''}</p></div>`;
 }
-const V553_ELO={
-  printemps:"Nourrir, c'est aussi occuper. Avec la terre retournée et l'herbe tendre, laisse tes poules gratter et chercher, comme elles le feraient naturellement. Et observe qui mange\u00A0: si une poule est toujours écartée de la mangeoire, ajoute un deuxième point de nourriture, un peu à l'écart du premier.",
-  ete:"Nourrir, c'est aussi occuper. Quand il fait chaud, propose les friandises fraîches à l'ombre, tôt le matin ou en fin de journée. Et observe qui mange et qui boit\u00A0: si une poule est toujours écartée de la mangeoire ou de l'abreuvoir, ajoute un deuxième point, un peu à l'écart du premier.",
-  automne:"Nourrir, c'est aussi occuper. Pendant la mue, certaines poules sont plus fatigables ou plus irritables : suspends un légume de saison à hauteur de bec pour détourner l'attention. Et observe qui mange\u00A0: si une poule est toujours écartée de la mangeoire, ajoute un deuxième point de nourriture, un peu à l'écart du premier.",
-  hiver:"Nourrir, c'est aussi occuper. Les journées sont courtes et elles passent plus de temps au poulailler\u00A0: suspends un légume de saison à hauteur de bec, elles grattent, cherchent et picorent comme elles le feraient naturellement. Et observe qui mange\u00A0: si une poule est toujours écartée de la mangeoire, ajoute un deuxième point de nourriture, un peu à l'écart du premier."
-};
+const V553_ELO_TXT="Nourrir, c'est aussi occuper. Pendant cette période, n'hésite pas à proposer des légumes de saison suspendus à hauteur de bec pour occuper tes poules. Multiplie les zones où tu distribues des aliments, afin que toutes les poules puissent en profiter. Et observe qui mange\u00A0: si une poule est toujours écartée de la mangeoire, ajoute encore un point de nourriture, un peu à l'écart des autres. Si tu multiplies les accès à la nourriture, multiplie aussi les points d'eau. Avant de leur donner un aliment, pense à vérifier qu'il convient aux poules, dans l'onglet d'à côté\u00A0: <a href=\"#\" onclick=\"switchFoodTab('canGive');return false\" style=\"color:#7a3f17;font-weight:800\">« Je peux leur donner… ? »</a>";
+const V553_ELO={get printemps(){return V553_ELO_TXT},get ete(){return V553_ELO_TXT},get automne(){return V553_ELO_TXT},get hiver(){return V553_ELO_TXT}};
 
 function foodTextHtml(text){
   return escapeHtml(text)
