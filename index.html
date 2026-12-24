@@ -6897,7 +6897,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=574;
+  var APP_V=575;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -9613,6 +9613,7 @@ const foodItems=[
   {status:'moderate',name:'Pomme de terre cuite',text:"Chair cuite : oui, en petite quantité. Épluchures : à éviter, même cuites. Jamais crue."},
   {status:'moderate',name:'Tomate mûre',text:"Tomate bien mûre : chair, peau et pépins : oui. Sans les feuilles ni les tiges."},
   {status:'moderate',name:'Banane',text:'Très sucrée, à donner en petite quantité.'},
+  {status:'moderate',name:'Orange, mandarine et clémentine',text:'La chair seulement, sans pépins, quelques morceaux de temps en temps : acide et sucrée, elle peut ramollir les fientes. Pas les peaux.'},
   {status:'moderate',name:'Kiwi',text:'Sans la peau, en petite quantité.'},
   {status:'moderate',name:'Raisin',text:"Sucré, quelques grains suffisent. Peau et pépins : oui."},
   {status:'moderate',name:'Vers de farine',text:'Très riches en protéines\u00A0: une friandise, surtout utile pendant la mue.'},
@@ -9636,10 +9637,11 @@ const foodItems=[
   {status:'moderate',name:"Aubergine cuite",text:"Chair cuite : oui, en petite quantité. Peau et graines : à éviter par prudence. Feuilles et fleurs : non."},
   {status:'moderate',name:"Soupe et potage maison",text:"Tièdes, sans sel, sans crème ni oignon, avec des légumes autorisés : en petite quantité."},
   {status:'moderate',name:"Purée nature",text:"Maison, sans sel, sans beurre ni lait : en petite quantité."},
-  {status:'moderate',name:"Épluchures de légumes et de fruits",text:"Oui, bien lavées et non traitées : carotte, courgette, concombre, courge, betterave, navet, pomme, poire, pastèque. Non : pomme de terre, agrumes, avocat, banane, kiwi, oignon, ail, aubergine."},
+  {status:'moderate',name:"Épluchures de légumes et de fruits",text:"Oui, bien lavées et non traitées : carotte, courgette, concombre, courge, betterave, navet, pomme, poire, pastèque. Non : pomme de terre, peaux d’agrumes, avocat, banane, kiwi, oignon, ail, aubergine."},
 
   {status:'no',name:'Avocat',text:"Toxique pour les oiseaux : chair, peau, noyau et feuilles."},
-  {status:'no',name:'Agrumes (orange, citron, pamplemousse)',text:'Trop acides : à ne pas donner.'},
+  {status:'no',name:'Citron et pamplemousse',text:'Très acides : à ne pas donner.'},
+  {status:'no',name:'Peau des agrumes (orange, mandarine, clémentine, citron, pamplemousse)',text:'À éviter, même si elles ne sont pas toxiques : dures, amères et le plus souvent traitées en surface.'},
   {status:'no',name:'Peau de kiwi',text:'À ne pas donner. Si tu donnes du kiwi, retire toujours la peau.'},
   {status:'no',name:'Peau de banane',text:'À ne pas donner : dure à digérer et souvent traitée en surface. Si tu donnes de la banane, retire toujours la peau.'},
   {status:'no',name:'Chocolat',text:'Toxique.'},
@@ -13076,7 +13078,7 @@ body[data-screen="home"] #testPremiumToggle{display:inline-flex}
     }
 
     D.heading('Ne jamais leur donner',RED);
-    D.text('Avocat, agrumes (orange, citron, pamplemousse), peau de kiwi, peau de banane, chocolat, pommes de terre crues et épluchures, feuilles et tiges de tomate, tomates vertes, haricots secs crus, rhubarbe, oignon, aliments moisis, plats cuisinés, salés, sucrés ou gras, café et thé.',{s:27,lh:38});
+    D.text('Avocat, citron, pamplemousse, peaux d’agrumes, peau de kiwi, peau de banane, chocolat, pommes de terre crues et épluchures, feuilles et tiges de tomate, tomates vertes, haricots secs crus, rhubarbe, oignon, aliments moisis, plats cuisinés, salés, sucrés ou gras, café et thé.',{s:27,lh:38});
 
     /* Urgence */
     D.need(230); D.y+=18;
