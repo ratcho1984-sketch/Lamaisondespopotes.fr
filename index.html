@@ -6897,7 +6897,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=576;
+  var APP_V=577;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -11559,6 +11559,7 @@ renderStarterStep = function(){
   F.export={icon:'📥',title:'Exporter mon historique',pitch:'Télécharge tout l’historique de tes pontes dans un tableur.',bullets:['Toutes tes pontes, date par date','Poule par poule, avec l’aspect et les détails','À ouvrir dans un tableur ou à garder en sauvegarde'],action(){ try{ (window.v242ExportBase||window.v81Export)(); }catch(e){} }};
   F.traitement={icon:'💊',title:'Suivi des traitements',pitch:'Vitamines, vermifuge ou traitement médical : note le produit, la dose exacte, les dates, la photo de l’ordonnance, et reçois un rappel chaque jour de traitement.',bullets:['Vitamines, vermifuge et traitements médicaux','Le produit et la dose exacte à donner','Un rappel à l’ouverture de l’appli chaque jour de traitement','La photo de l’ordonnance toujours sous la main'],action(){ try{ var h=currentProfileHen&&currentProfileHen(); if(h&&document.getElementById('v245Row')&&document.querySelector('#profile.active, #profile.screen.active')) v245Open(); else { go('hens'); toast('Choisis une Popote, puis « Traitement actuel » sur sa fiche'); } }catch(e){} }};
   F.parcplus={icon:'🛡️',title:'Aller plus loin pour ton parc',pitch:'Des solutions supplémentaires pour protéger tes poules et aménager ton parc.',bullets:['Clôture et prédateurs','Prédateurs du ciel','Les arbres et arbustes à planter, et ceux à éviter','Des idées d’aménagement selon la surface de ton parc'],action(){ try{ go('parkplus'); }catch(e){} }};
+  F.pondDate={icon:'📅',title:'Ajouter une ponte oubliée',pitch:'Tu n’étais pas là un jour ? Rattrape tes pontes oubliées.',bullets:['Enregistre les œufs d’hier','Ou d’une autre date, jusqu’à aujourd’hui','Poule connue ou pondeuse inconnue','Le calendrier et l’évolution de la ponte restent justes'],action(){}};
   F.oeufinfo={icon:'🥚',title:'Détails de chaque œuf',pitch:'',bullets:['Poids, taille et couleur de l’œuf','Particularités et photo d’un œuf inhabituel','Un historique précis pour chaque Popote','Un tableau de comparaison de l’évolution de la ponte poule par poule'],action(){ try{ toggleEggExtraInfo(true); }catch(e){} }};
   F.guide={icon:'📚',title:'Guide approfondi',free:true,
     pitch:'Des guides complets, pas à pas, écrits à partir de notre expérience et de l’observation.',
@@ -11956,7 +11957,7 @@ const adv=document.querySelector('#advice .grid');
   }
 
   /* ---------- Page Premium : liste des services + mode test ---------- */
-  const PM_LIST=[['queen','Discuter avec Queen sans limite'],['parcplus','Aller plus loin pour ton parc : prédateurs, plantes, surface'],['bilan','Bilan du mois'],['pontePlus','Évolution de la ponte sur plusieurs années et comparaison des poules'],['oeufinfo','Détails de chaque œuf : poids, taille, couleur, photo'],['journal','Journal de vie de chaque poule'],['calendrier','Calendrier de ponte et fiche pour le vétérinaire'],['traitement','Suivi des traitements et rappel quotidien (vitamines, vermifuge, médical)'],['unlimited','Poules illimitées (5 comprises en gratuit)'],['cartes','Modèles de carte et image HD'],['guides','Guides approfondis'],['saison','Alimentation selon la saison'],['elodie','Bilan détaillé du parc'],['plans','Liste d’achats et plan du poulailler'],['meteo','Alertes météo selon tes Popotes'],['compare','Comparateur de races']];
+  const PM_LIST=[['queen','Discuter avec Queen sans limite'],['parcplus','Aller plus loin pour ton parc : prédateurs, plantes, surface'],['bilan','Bilan du mois'],['pontePlus','Évolution de la ponte sur plusieurs années et comparaison des poules'],['oeufinfo','Détails de chaque œuf : poids, taille, couleur, photo'],['pondDate','Ajouter une ponte oubliée (hier ou une autre date)'],['journal','Journal de vie de chaque poule'],['calendrier','Calendrier de ponte et fiche pour le vétérinaire'],['traitement','Suivi des traitements et rappel quotidien (vitamines, vermifuge, médical)'],['unlimited','Poules illimitées (5 comprises en gratuit)'],['cartes','Modèles de carte et image HD'],['guides','Guides approfondis'],['saison','Alimentation selon la saison'],['elodie','Bilan détaillé du parc'],['plans','Liste d’achats et plan du poulailler'],['meteo','Alertes météo selon tes Popotes'],['compare','Comparateur de races']];
   function renderPremiumPage(){
     const list=document.querySelector('#premium .pm-list');
     if(list) list.innerHTML=PM_LIST.map(([k,t])=>`<button type="button" class="pm-item v81-pmi" onclick="v81Open('${k}')"><span class="pm-ic">${F[k].icon}</span><div><b>${esc(t)}</b><small>${esc(F[k].pitch)}</small></div><span class="v81-chev">›</span></button>`).join('');
@@ -16531,7 +16532,7 @@ body.v359-pzmode #v199CoqBox{display:none!important}
 .v576-date{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
 .v576-date button{border:1px solid #d6cdb8;background:#fffdf7;color:#6b624f;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;line-height:1.2}
 .v576-date button.on{background:#2f7a4a;border-color:#2f7a4a;color:#fff}
-.v576-date input[type=date]{font-size:12px;padding:4px 6px;border:1px solid #d6cdb8;border-radius:10px;background:#fffdf7;color:#4b4435;display:none}
+.v576-date button.v577-prem{background:#f1ebfb;border-color:#b9a3e3;color:#5b3fa0}.v576-date button.v577-prem.on{background:#6b46c1;border-color:#6b46c1;color:#fff}.v576-date input[type=date]{font-size:12px;padding:4px 6px;border:1px solid #d6cdb8;border-radius:10px;background:#fffdf7;color:#4b4435;display:none}
 .v576-date input[type=date].show{display:inline-block}
 .v576-when{width:100%;text-align:center;font-size:11px;color:#8a6a2f;font-weight:700;margin-top:2px}
 </style>
@@ -16566,7 +16567,9 @@ body.v359-pzmode #v199CoqBox{display:none!important}
     var n=new RD(), iso=function(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); };
     box.innerHTML='<button type="button" data-m="today" class="on">Aujourd’hui</button><button type="button" data-m="yest">Hier</button><button type="button" data-m="other">📅 Autre date</button><input type="date" id="v576Input" max="'+iso(n)+'" aria-label="Date de la ponte"><div class="v576-when" id="v576When"></div>';
     var note=card.querySelector('.zero-egg-note'); if(note) note.before(box); else card.appendChild(box);
+    box.querySelectorAll('button[data-m=yest],button[data-m=other]').forEach(function(b){ b.classList.add('v577-prem'); b.textContent=b.textContent+' ♛'; });
     box.addEventListener('click',function(e){ var b=e.target.closest('button[data-m]'); if(!b) return; var m=b.getAttribute('data-m');
+      if(m!=='today'&&!(window.v81IsPremium&&v81IsPremium())){ try{ v81Open('pondDate'); }catch(x){} return; }
       if(m==='other'){ mode='other'; var inp=document.getElementById('v576Input'); inp.max=iso(new RD()); inp.classList.add('show'); if(!inp.value){ var y=new RD(); y.setDate(y.getDate()-2); inp.value=iso(y); } setMode('other',inp.value); try{ inp.showPicker&&inp.showPicker(); }catch(x){} }
       else setMode(m); });
     box.querySelector('#v576Input').addEventListener('change',function(e){ var v=e.target.value; if(!v) return; if(v>iso(new RD())){ e.target.value=iso(new RD()); v=e.target.value; } if(v===iso(new RD())) setMode('today'); else setMode('other',v); });
