@@ -6916,7 +6916,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=582;
+  var APP_V=583;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -16662,6 +16662,7 @@ body.v359-pzmode #v199CoqBox{display:none!important}
    Champs prévus et non affichés tant qu'ils sont vides : src (sources), link, photos, video, price/priceDate, promo, affiliate, points. */
 (function(){
   var CC={
+    future:{promoCodes:[],queenGuide:false}, /* prévu, non affiché : codes promo (existence visible en gratuit, code réservé au Premium) et accompagnement Queen (Premium) */
     labels:{tested:'Testé par La Maison des Popotes',notTested:'Non testé par nos soins',partner:'Partenariat commercial',offered:'Produit offert pour test',purchased:'Produit acheté par nos soins',affiliate:'Lien affilié',promo:'Code promotionnel'},
     entries:[
       {k:'essentials',icon:'🏠',title:'Les indispensables d’un bon poulailler',desc:'Les critères essentiels pour offrir un habitat adapté à tes popotes.'},
