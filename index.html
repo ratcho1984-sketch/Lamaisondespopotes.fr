@@ -6897,7 +6897,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=575;
+  var APP_V=576;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -16525,6 +16525,58 @@ body.v359-pzmode #v199CoqBox{display:none!important}
     checkRappels();
   },2200);
   window.v401CheckRappels=checkRappels;
+})();
+</script>
+<style id="v576-ponte-date-css">
+.v576-date{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
+.v576-date button{border:1px solid #d6cdb8;background:#fffdf7;color:#6b624f;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;line-height:1.2}
+.v576-date button.on{background:#2f7a4a;border-color:#2f7a4a;color:#fff}
+.v576-date input[type=date]{font-size:12px;padding:4px 6px;border:1px solid #d6cdb8;border-radius:10px;background:#fffdf7;color:#4b4435;display:none}
+.v576-date input[type=date].show{display:inline-block}
+.v576-when{width:100%;text-align:center;font-size:11px;color:#8a6a2f;font-weight:700;margin-top:2px}
+</style>
+<script id="v576-ponte-date-js">
+/* v576 : « Ajouter une ponte » — choisir le jour de la ponte (Aujourd'hui / Hier / Autre date). Pendant une action de la page, l'horloge est décalée sur ce jour (midi) : œufs, règle 1 œuf/poule/jour et plafond poules s'appliquent à ce jour-là. */
+(function(){
+  var RD=window.Date, T=null, mode='today', MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  function FD(){ var a=arguments; if(!(this instanceof FD)) return new RD(T!==null?T:RD.now()).toString(); if(T!==null&&a.length===0) return new RD(T); return new (Function.prototype.bind.apply(RD,[null].concat([].slice.call(a))))(); }
+  FD.prototype=RD.prototype; FD.now=function(){ return T!==null?T:RD.now(); }; FD.UTC=RD.UTC; FD.parse=RD.parse;
+  function noon(y,m,d){ return new RD(y,m,d,12,0,0).getTime(); }
+  function withDay(f){ return function(){ if(mode==='today'||T===null) return f.apply(this,arguments); var prev=window.Date; window.Date=FD; try{ return f.apply(this,arguments); } finally{ window.Date=prev; } }; }
+  ['saveEgg','selectEggHen','egg','renderEggHenChoices','v88Sus','v82Asp'].forEach(function(n){ if(typeof window[n]==='function') window[n]=withDay(window[n]); });
+  function label(){ if(mode==='today') return 'aujourd’hui'; if(mode==='yest') return 'hier'; var d=new RD(T); return 'le '+d.getDate()+' '+MO[d.getMonth()]; }
+  function fix(){
+    var t=document.querySelector('#lay .lay-card-title span:last-child'); if(t) t.textContent='Combien d\'œufs '+label()+' ?';
+    var z=document.querySelector('#lay .zero-egg-note'); if(z) z.textContent='Tu peux sélectionner 0 si aucune poule n’a pondu '+(mode==='today'?'aujourd’hui':label()===('hier')?'hier':label())+'.';
+    if(mode!=='today') document.querySelectorAll('#eggHenChoices .v285-done small,#lay .v88-note').forEach(function(s){ s.textContent=s.textContent.replace('aujourd’hui','ce jour-là'); });
+    var w=document.getElementById('v576When'); if(w) w.textContent=mode==='today'?'':'🗓 Les œufs seront enregistrés '+(mode==='yest'?'à la date d’hier':'au '+new RD(T).getDate()+' '+MO[new RD(T).getMonth()]);
+    document.querySelectorAll('#v576Date button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-m')===mode); });
+  }
+  function refresh(){ try{ if(typeof renderEggHenChoices==='function') window.renderEggHenChoices(); }catch(e){} fix(); }
+  function setMode(m,val){
+    var n=new RD(); mode=m;
+    if(m==='today') T=null; else if(m==='yest') T=noon(n.getFullYear(),n.getMonth(),n.getDate()-1);
+    else if(val){ var a=val.split('-').map(Number); T=noon(a[0],a[1]-1,a[2]); }
+    var inp=document.getElementById('v576Input'); if(inp) inp.classList.toggle('show',m==='other');
+    refresh();
+  }
+  function build(){
+    var card=document.querySelector('#lay .lay-card'); if(!card||document.getElementById('v576Date')) return;
+    var box=document.createElement('div'); box.className='v576-date'; box.id='v576Date';
+    var n=new RD(), iso=function(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); };
+    box.innerHTML='<button type="button" data-m="today" class="on">Aujourd’hui</button><button type="button" data-m="yest">Hier</button><button type="button" data-m="other">📅 Autre date</button><input type="date" id="v576Input" max="'+iso(n)+'" aria-label="Date de la ponte"><div class="v576-when" id="v576When"></div>';
+    var note=card.querySelector('.zero-egg-note'); if(note) note.before(box); else card.appendChild(box);
+    box.addEventListener('click',function(e){ var b=e.target.closest('button[data-m]'); if(!b) return; var m=b.getAttribute('data-m');
+      if(m==='other'){ mode='other'; var inp=document.getElementById('v576Input'); inp.max=iso(new RD()); inp.classList.add('show'); if(!inp.value){ var y=new RD(); y.setDate(y.getDate()-2); inp.value=iso(y); } setMode('other',inp.value); try{ inp.showPicker&&inp.showPicker(); }catch(x){} }
+      else setMode(m); });
+    box.querySelector('#v576Input').addEventListener('change',function(e){ var v=e.target.value; if(!v) return; if(v>iso(new RD())){ e.target.value=iso(new RD()); v=e.target.value; } if(v===iso(new RD())) setMode('today'); else setMode('other',v); });
+  }
+  /* retour à « Aujourd'hui » après enregistrement et à chaque ouverture de la page */
+  var sv=window.saveEgg;
+  window.saveEgg=function(){ var wasPast=mode!=='today'; var r=sv.apply(this,arguments); if(wasPast) setTimeout(function(){ setMode('today'); },60); return r; };
+  var g=window.go;
+  if(typeof g==='function') window.go=function(id){ if(id==='lay'&&mode!=='today'){ T=null; mode='today'; } var r=g.apply(this,arguments); if(id==='lay'){ build(); setTimeout(function(){ var inp=document.getElementById('v576Input'); if(inp) inp.classList.remove('show'); fix(); },0); } return r; };
+  build();
 })();
 </script>
 </body></html>
