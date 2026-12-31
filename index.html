@@ -6916,7 +6916,7 @@ body.v85-typing #queenchat{padding-bottom:6px!important}
 </script>
 <script id="v203-autoupdate">
 (function(){
-  var APP_V=587;
+  var APP_V=588;
   if(!/github\.io$/.test(location.hostname)) return;
   function check(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -9759,6 +9759,7 @@ function toggleFoodFold(button){
 
 function normalizeFoodSearch(value){
   return String(value||'')
+    .replace(/[œŒ]/g,'oe').replace(/[æÆ]/g,'ae')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'')
     .toLowerCase()
